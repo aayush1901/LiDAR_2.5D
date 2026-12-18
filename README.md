@@ -9,7 +9,7 @@ Project Sanjay is an edge-oriented LiDAR perception pipeline that reduces comput
 ## How It Works
 
 1. **Spatial Foveation (Square Cartesian + Chebyshev Grid)**
-   * Compresses incoming LiDAR point clouds into a variable-resolution 2.5D grid using Chebyshev distance ($D = \max(\vert{}X\vert{}, \vert{}Y\vert{})$) instead of radial/trigonometric transforms[cite: 1, 3, 4, 5].
+   * Compresses incoming LiDAR point clouds into a variable-resolution 2.5D grid using Chebyshev distance ($$D = \max(|X|, |Y|)$$) instead of radial/trigonometric transforms[cite: 1, 3, 4, 5].
    * Allocates finer resolution near the ego platform (e.g., `5 cm` at `0–10 m`), balanced detail mid-range (`10–20 cm`), and coarser cells farther out (`50 cm` at `40–100 m`)[cite: 1, 2, 3].
 2. **Semantic Filtering**
    * Uses a lightweight **PolarNet** semantic segmentation model (trained on **SemanticKITTI**, with `PolarSeg` / `Cylinder3D` / `CENet` as ecosystem references) to classify points and filter out static background noise before downstream tracking[cite: 1, 3, 4, 5].
